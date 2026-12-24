@@ -1,0 +1,33 @@
+{
+  "about": "For every row of Table 1, and for PG(2,9) with r = 9: the complement of a largest set of points of PG(2,q) that does not percolate in r-neighbor line percolation. These are the points that are never infected. A point is written as [a,b,c], where the first coordinate that is not 0 is 1.",
+  "fields": {
+    "4": "2a + b stands for a x + b with x^2 + x + 1 = 0 over the field with 2 elements",
+    "5": "whole numbers modulo 5",
+    "7": "whole numbers modulo 7",
+    "8": "4a + 2b + c stands for a x^2 + b x + c with x^3 + x + 1 = 0 over the field with 2 elements",
+    "9": "3a + b stands for a x + b with x^2 + 1 = 0 over the field with 3 elements"
+  },
+  "sets": [
+    {"q": 4, "r": 4, "size": 15, "description": "maximal arc of degree 2: the points (1,x,y) with x^2 + xy + 2 y^2 in {0, 1}",
+     "complement": [[1,0,0], [1,0,2], [1,1,0], [1,1,3], [1,2,2], [1,2,3]]},
+    {"q": 5, "r": 5, "size": 21, "description": "the points (1,x,y) with x = 0 or x = 1: two lines without their common point",
+     "complement": [[1,0,0], [1,0,1], [1,0,2], [1,0,3], [1,0,4], [1,1,0], [1,1,1], [1,1,2], [1,1,3], [1,1,4]]},
+    {"q": 7, "r": 6, "size": 36, "description": "the points (1,x,y) with x = 0, 1 or 2: three lines without their common point",
+     "complement": [[1,0,0], [1,0,1], [1,0,2], [1,0,3], [1,0,4], [1,0,5], [1,0,6], [1,1,0], [1,1,1], [1,1,2], [1,1,3], [1,1,4],
+                    [1,1,5], [1,1,6], [1,2,0], [1,2,1], [1,2,2], [1,2,3], [1,2,4], [1,2,5], [1,2,6]]},
+    {"q": 7, "r": 7, "size": 45, "description": "the points (1,x,y) with xy = 1 or xy = -1",
+     "complement": [[1,1,1], [1,1,6], [1,2,3], [1,2,4], [1,3,2], [1,3,5], [1,4,2], [1,4,5], [1,5,3], [1,5,4], [1,6,1], [1,6,6]]},
+    {"q": 8, "r": 6, "size": 45, "description": "maximal arc of degree 4: the points (1,x,y) with x^2 + xy + 1 y^2 in {0, 1, 2, 3}",
+     "complement": [[1,0,0], [1,0,1], [1,0,6], [1,0,7], [1,1,0], [1,1,1], [1,1,4], [1,1,5], [1,2,4], [1,2,5], [1,2,6], [1,2,7],
+                    [1,4,1], [1,4,2], [1,4,5], [1,4,6], [1,5,1], [1,5,2], [1,5,4], [1,5,7], [1,6,0], [1,6,2], [1,6,4], [1,6,6],
+                    [1,7,0], [1,7,2], [1,7,5], [1,7,7]]},
+    {"q": 8, "r": 7, "size": 51, "description": "the points (1,x,y) such that x and y have trace 0, and the points (0,1,m) with m different from 0 and 1",
+     "complement": [[1,0,0], [1,0,2], [1,0,4], [1,0,6], [1,2,0], [1,2,2], [1,2,4], [1,2,6], [1,4,0], [1,4,2], [1,4,4], [1,4,6],
+                    [1,6,0], [1,6,2], [1,6,4], [1,6,6], [0,1,2], [0,1,3], [0,1,4], [0,1,5], [0,1,6], [0,1,7]]},
+    {"q": 8, "r": 8, "size": 63, "description": "maximal arc of degree 2: the points (1,x,y) with x^2 + xy + 1 y^2 in {0, 1}",
+     "complement": [[1,0,0], [1,0,1], [1,1,0], [1,1,1], [1,2,4], [1,2,6], [1,4,2], [1,4,6], [1,6,2], [1,6,4]]},
+    {"q": 9, "r": 9, "size": 76, "description": "the points (1,x,y) with x and y in the subfield {0, 1, 2}, and the points (0,1,m) with m outside this subfield",
+     "complement": [[1,0,0], [1,0,1], [1,0,2], [1,1,0], [1,1,1], [1,1,2], [1,2,0], [1,2,1], [1,2,2], [0,1,3], [0,1,4], [0,1,5],
+                    [0,1,6], [0,1,7], [0,1,8]]}
+  ]
+}

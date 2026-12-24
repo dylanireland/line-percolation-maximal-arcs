@@ -1,0 +1,396 @@
+% Line percolation and maximal arcs in finite projective planes. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Line percolation and maximal arcs in finite projective planes}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Line percolation and maximal arcs]{Line percolation and maximal arcs in finite projective planes}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{51E21, 05B25, 60K35}
+\keywords{line percolation, bootstrap percolation, projective plane, maximal arc, hyperoval, set without tangents}
+
+\begin{document}
+
+\begin{abstract}
+In $r$-neighbor line percolation on a projective plane of order $q$, every line with at least $r$ infected points
+becomes infected, and this is repeated. Let $M_r$ be the largest size of a set of points that does not infect the whole
+plane. Gerbner, Keszegh, M\'esz\'aros, Patk\'os and Vizer proved $M_r\le(q+1)(r-1)$, found equality in two cases that
+come from hyperovals, and conjectured equality for all $r\ge q/2+2$. We show that for $2\le r\le q+1$ equality holds if
+and only if the plane has a maximal arc of degree $q+2-r$, that is, a nonempty set of points that meets every line in $0$
+or $q+2-r$ points. Then $q+2-r$ divides $q$. So the conjecture is false for $r=q$ in every plane of odd order $q\ge5$,
+and the smallest case is $q=r=5$, where $M_5=21$ and not $24$. By theorems of Denniston and of Ball, Blokhuis and
+Mazzocca, for $2<r\le q$ equality holds in $\mathrm{PG}(2,q)$ exactly if $q$ is even and $q+2-r$ is a power of $2$. For
+$r=q$ the number $M_q$ is determined by the smallest sets without tangents, and a bound of Blokhuis, Seress and Wilbrink
+shows that in $\mathrm{PG}(2,q)$ with $q$ odd the conjectured value is too large by at least $\sqrt{2q}/4$. The value of
+$M_r$ remains open in general if there is no maximal arc.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The process}
+
+Let $\Pi$ be a projective plane of order $q\ge2$. It has $q^2+q+1$ points and the same number of lines. Every line has
+$q+1$ points, every point is on $q+1$ lines, any two points are on exactly one common line, and any two lines have exactly
+one common point. We fix a whole number $r$ and infect some of the points. In every round, each line with at least $r$
+infected points becomes infected, which means that all its points are infected from now on. After finitely many rounds
+nothing changes any more. A set $A$ of points \emph{percolates} if all points of $\Pi$ are infected at the end when the
+points of $A$, and no others, are infected at the beginning.
+
+This process is called $r$-neighbor line percolation. Balister, Bollob\'as, Lee and Narayanan \cite{BBLN} introduced it
+for the points and the axis-parallel lines of a grid, and Gerbner, Keszegh, M\'esz\'aros, Patk\'os and Vizer \cite{GKMPV}
+studied it in projective planes. One of their questions is how large a set can be that does not percolate. Let
+$M_r(\Pi)$ be the largest number of points of such a set. We assume $2\le r\le q+1$ throughout. For $r=1$ a single point
+infects the whole plane, and for $r>q+1$ no line ever becomes infected.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}
+\coordinate (A) at (90:2);
+\coordinate (B) at (210:2);
+\coordinate (C) at (330:2);
+\coordinate (D) at (30:1);
+\coordinate (E) at (150:1);
+\coordinate (F) at (270:1);
+\coordinate (O) at (0,0);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(F);
+\draw (B)--(D);
+\draw (C)--(E);
+\draw (O) circle (1);
+\foreach \p in {D,E,F,O} \draw[fill=white] (\p) circle (0.13);
+\foreach \p in {A,B,C} \draw[fill=black] (\p) circle (0.13);
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\coordinate (A) at (90:2);
+\coordinate (B) at (210:2);
+\coordinate (C) at (330:2);
+\coordinate (D) at (30:1);
+\coordinate (E) at (150:1);
+\coordinate (F) at (270:1);
+\coordinate (O) at (0,0);
+\draw (A)--(B)--(C)--cycle;
+\draw (A)--(F);
+\draw (B)--(D);
+\draw (C)--(E);
+\draw (O) circle (1);
+\foreach \p in {A,D,E,O} \draw[fill=white] (\p) circle (0.13);
+\foreach \p in {B,C,F} \draw[fill=black] (\p) circle (0.13);
+\end{scope}
+\end{tikzpicture}
+\caption{The plane of order $2$. Its seven lines are the three sides of the triangle, the three lines through the
+center and the circle. Infected points are black.}\label{fig:fano}
+\end{figure}
+
+Figure~\ref{fig:fano} shows the plane of order $2$, the Fano plane, with $r=2$. On the left, each side of the triangle has
+two infected points and becomes infected in the first round. After that, each line through the center has two infected
+points, and the center becomes infected in the second round. So the three points on the left percolate. On the right, the
+three points of a line are infected. Every other line has only one infected point, and nothing happens. A set of four
+points always has three points that are not on a line, and it percolates as on the left. Therefore $M_2=3$. The four
+healthy points on the right have $0$ or $2$ points on every line.
+
+\subsection{What was known}
+
+\begin{theorem}[{\cite[Propositions 12 to 15]{GKMPV}}]\label{thm:known}
+Let $\Pi$ be a projective plane of order $q$.
+\begin{enumerate}
+\item[(a)] We have $q(r-1)+1\le M_r(\Pi)\le(q+1)(r-1)$.
+\item[(b)] If $r<q/2+2$, then $M_r(\Pi)=q(r-1)+1$.
+\item[(c)] Let $q$ be even. If $r=q/2+2$ and the dual plane of $\Pi$ has a hyperoval, or if $r=q$ and $\Pi$ has a
+hyperoval, then $M_r(\Pi)=(q+1)(r-1)$.
+\end{enumerate}
+\end{theorem}
+
+A \emph{hyperoval} is a set of $q+2$ points that has $0$ or $2$ points on every line. The lower bound in (a) is the number
+of points on $r-1$ lines through one point. They do not percolate, because every other line has only $r-1$ of them. In
+\cite{GKMPV} it is assumed that $r\ge3$, but the proofs of (a) and (b) are also valid for $r=2$. The authors believed that
+the two cases in (c) belong to a more general pattern, but could neither prove nor disprove it.
+
+\begin{conjecture}[{\cite[Conjecture 16]{GKMPV}}]\label{conj}
+If $r\ge q/2+2$, then $M_r(\Pi)=(q+1)(r-1)$.
+\end{conjecture}
+
+The numbers of the statements are those of the arXiv version. We have not seen the text of the journal version.
+
+\subsection{The result}
+
+Let $1\le n\le q$. A \emph{maximal arc} of degree $n$ in $\Pi$ is a nonempty set $B$ of points such that every line has
+$0$ or $n$ points of $B$. For example, single points are maximal arcs of degree $1$, hyperovals are maximal arcs of
+degree $2$, and the complement of a line is a maximal arc of degree $q$. The name comes from a bound of Barlotti
+\cite{Barlotti}: a nonempty set with at most $n$ points on every line has at most $qn-q+n$ points, and the sets with
+equality are the maximal arcs of degree $n$.
+
+\begin{theorem}\label{thm:main}
+Let $\Pi$ be a projective plane of order $q$, let $2\le r\le q+1$ and $n=q+2-r$. Then $M_r(\Pi)=(q+1)(r-1)$ if and only if
+$\Pi$ has a maximal arc of degree $n$. In this case $n$ divides $q$, and the sets with $(q+1)(r-1)$ points that do not
+percolate are exactly the complements of the maximal arcs of degree $n$.
+\end{theorem}
+
+\begin{corollary}
+If $q+2-r$ does not divide $q$, then $M_r(\Pi)<(q+1)(r-1)$ for every projective plane $\Pi$ of order $q$. In particular,
+Conjecture~\ref{conj} is false for $r=q$ in every plane of odd order $q\ge5$.
+\end{corollary}
+
+The smallest case in which the conjecture fails is $q=r=5$. It asks for $24$ points, but $M_5=21$, see
+Proposition~\ref{prop:small}. For $q\le4$ the conjecture is true: it is then about $r=q+1$, where the complement of a
+single point does not percolate, and about $q=r=4$, where the plane has hyperovals.
+
+\section{Proof of the theorem}
+
+\begin{lemma}\label{lem:closed}
+Let $A$ be a set of points of $\Pi$ and $B$ its complement. If the points of $A$ are infected, then no other point becomes
+infected if and only if every line has $0$ or at least $n=q+2-r$ points of $B$. Hence $M_r(\Pi)=q^2+q+1-b_n(\Pi)$, where
+$b_n(\Pi)$ is the smallest size of a nonempty set of points that has $0$ or at least $n$ points on every line.
+\end{lemma}
+
+\begin{proof}
+A line with $i$ points of $B$ has $q+1-i$ points of $A$. It infects a new point if and only if $i\ge1$ and $q+1-i\ge r$,
+that is, if $1\le i\le n-1$. This proves the first statement. If $A$ does not percolate, then the set of all points that
+are infected at the end contains $A$, is not the whole plane and does not grow any more. So the largest sets that do not
+percolate are the complements of the smallest nonempty sets $B$ as in the first statement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $B$ be a nonempty set that has $0$ or at least $n$ points on every line, and let $P$ be a point of $B$. The $q+1$ lines
+through $P$ have only $P$ in common, and each of them has at least $n-1$ other points of $B$. Hence
+\begin{equation}\label{eq:count}
+  |B|\ge1+(q+1)(n-1),
+\end{equation}
+and the complement of $B$ has at most $q^2+q-(q+1)(n-1)=(q+1)(q+1-n)=(q+1)(r-1)$ points. If there is equality in
+\eqref{eq:count}, then all lines through $P$ have exactly $n$ points of $B$. This is true for every point $P$ of $B$, so $B$
+is a maximal arc of degree $n$. Conversely, if $B$ is a maximal arc of degree $n$, then the same count gives equality in
+\eqref{eq:count}. By Lemma~\ref{lem:closed} this proves the first statement of the theorem and the one about the complements.
+
+Now let $B$ be a maximal arc of degree $n$. Its complement has $(q+1)(r-1)>0$ points. Let $Q$ be one of them. Every point of
+$B$ is on exactly one line through $Q$, and each of these lines has $0$ or $n$ points of $B$. So $n$ divides
+$|B|=1+(q+1)(n-1)=qn-q+n$, and therefore $n$ divides $q$.
+\end{proof}
+
+The argument is the usual one for maximal arcs. What seems to be new is only the connection with line percolation.
+
+\section{Consequences}
+
+For $q/2+2\le r\le q+1$ we have $1\le n\le q/2$. By Theorem~\ref{thm:main}, Conjecture~\ref{conj} is true for given $\Pi$
+and $r$ if and only if $\Pi$ has a maximal arc of degree $n$. For $n=1$ this is always the case. The cases $n=2$ and $n=q/2$
+are those of Theorem~\ref{thm:known}(c), because of a well-known duality \cite[Section~1]{DDM}: if $B$ is a maximal arc of
+degree $n$, then a point outside $B$ is on $|B|/n=q+1-q/n$ lines that meet $B$ and on $q/n$ lines that do not, and so the
+lines that do not meet $B$ form a maximal arc of degree $q/n$ in the dual plane.
+
+\subsection{The planes over finite fields}
+
+Let $\PG(2,q)$ be the projective plane over the field $\FF_q$ with $q$ elements.
+
+\begin{theorem}\label{thm:arcs}
+\begin{enumerate}
+\item[(a)] {\normalfont(Denniston \cite{Denniston})} If $q$ is even and $n$ divides $q$, then $\PG(2,q)$ has a maximal arc of
+degree $n$.
+\item[(b)] {\normalfont(Ball, Blokhuis and Mazzocca \cite{BBM})} If $q$ is odd and $1<n<q$, then $\PG(2,q)$ has no maximal
+arc of degree $n$.
+\end{enumerate}
+\end{theorem}
+
+Denniston's arcs are easy to describe. Let $q$ be even, let $d\in\FF_q$ be such that $f(x,y)=x^2+xy+dy^2$ is $0$ only for
+$x=y=0$, and let $H$ be a subgroup of the additive group of $\FF_q$ with $n$ elements. Then the points $(1,x,y)$ with
+$f(x,y)\in H$ form a maximal arc of degree $n$. A short proof of (b) is in \cite{BB}.
+
+\begin{corollary}\label{cor:pg}
+Let $2\le r\le q+1$. Then $M_r(\PG(2,q))=(q+1)(r-1)$ if and only if $r=2$, or $r=q+1$, or $q$ is even and $q+2-r$ is a power
+of $2$.
+\end{corollary}
+
+\begin{proof}
+For $r=2$ and $r=q+1$ we have $n=q$ and $n=1$. For $1<n<q$ the statement follows from Theorems~\ref{thm:main}
+and~\ref{thm:arcs}.
+\end{proof}
+
+So for $\PG(2,q)$ with $q$ odd Conjecture~\ref{conj} is true only for $r=q+1$. If $q=2^h$, then it is true for the $h$
+numbers $r=q+2-2^m$ with $0\le m<h$, and false for the other $q/2-h$ numbers $r$ with $q/2+2\le r\le q+1$. For even $q$ the
+smallest case in which it is false is $q=8$ and $r=7$.
+
+In general the answer depends on the plane and not only on $q$ and $r$. The plane $\PG(2,16)$ has hyperovals, and so
+$M_{16}=255$ for this plane. But Penttila, Royle and Simpson \cite{PRS} found that four of the known planes of order $16$
+have no hyperovals. For these planes $M_{16}\le254$.
+
+\subsection{The case \texorpdfstring{$r=q$}{r=q}}
+
+For $r=q$ we have $n=2$. The sets in Lemma~\ref{lem:closed} are then the nonempty sets of points that no line meets in
+exactly one point. They are called \emph{sets without tangents} or \emph{untouchable sets}. So $M_q(\Pi)=q^2+q+1-u(\Pi)$,
+where $u(\Pi)$ is the smallest size of a nonempty set without tangents in $\Pi$. For odd $q$, Blokhuis, Seress and Wilbrink
+\cite{BSW} proved that $u(\PG(2,q))\ge q+\frac14\sqrt{2q}+2$, and for $q\ge7$ they found a set without tangents with $2q-2$
+points. We quote both results from \cite{Voorde} and from Section 3.2 of the arXiv version of \cite{HN}. Hence
+\begin{equation}\label{eq:tangents}
+  q^2-q+3\le M_q(\PG(2,q))\le q^2-1-\tfrac14\sqrt{2q}\qquad(q\ge7\text{ odd}).
+\end{equation}
+The upper bound is also true for $q=3$ and $q=5$. The conjectured value is $q^2-1$, so it is too large by at least
+$\frac14\sqrt{2q}$. For $q=3,5,7,9,11$ we have $u(\PG(2,q))=6,10,12,15,18$ \cite{BSW,Voorde}. This gives
+$M_q(\PG(2,q))=7,21,45,76,115$, while $q^2-1=8,24,48,80,120$.
+
+\subsection{Planes of small order}
+
+For $q\le8$ all planes of order $q$ are isomorphic to $\PG(2,q)$, see \cite[Section~3.2]{HN}, and there is no plane of
+order $6$. Theorem~\ref{thm:known}(b) and Corollary~\ref{cor:pg} give the numbers $M_r$ for these planes, except for the
+following four.
+
+\begin{proposition}\label{prop:small}
+We have $M_5=21$ for the plane of order $5$, $M_6=36$ and $M_7=45$ for the plane of order $7$, and $M_7=51$ for the plane of
+order $8$.
+\end{proposition}
+
+\begin{proof}
+\emph{Examples.} For the first two numbers the lower bound in Theorem~\ref{thm:known}(a) is enough. For the other two we name
+a set $B$ as in Lemma~\ref{lem:closed}. For $q=7$, $n=2$ let $B$ be the set of the $12$ points $(1,x,y)$ with $xy=1$ or
+$xy=-1$. A line $y=mx+c$ with $m\ne0$ has as many points of $B$ as the equations $mx^2+cx=1$ and $mx^2+cx=-1$ have solutions
+together. Their discriminants are $c^2+4m$ and $c^2-4m$. If one of them is $0$, then the other one is $2c^2=(3c)^2\ne0$, and
+there are $3$ solutions. Otherwise the number of solutions is even. All other lines have $0$ or $2$ points of $B$.
+
+For $q=8$, $n=3$ let $T$ be the set of all $x\in\FF_8$ with $x+x^2+x^4=0$, a subgroup of the additive group with $4$ elements.
+Let $B$ consist of the $16$ points $(1,x,y)$ with $x,y\in T$ and the $6$ points $(0,1,m)$ with $m\ne0,1$. For $m\ne0,1$ and
+every $c$ there are exactly $2$ elements $x\in T$ with $mx+c\in T$, because $x\mapsto x+x^2+x^4$ and
+$x\mapsto mx+(mx)^2+(mx)^4$ are linearly independent linear maps from $\FF_8$ to $\FF_2$. So every line through $(0,1,m)$
+except the line at infinity has $3$ points of $B$. All other lines have $0$, $4$ or $6$ points of $B$.
+
+\emph{Upper bounds.} Let $B$ be a nonempty set that has $0$ or at least $n$ points on every line, and let
+$|B|=1+(q+1)(n-1)+e$. If a line $l$ meets $B$, we call the number of points of $B$ on $l$ minus $n$ the excess of $l$. Let $X$
+be the sum of all excesses. The excesses of the lines through a point of $B$ add up to $e$. We see this if we count $B$ on
+these lines as in \eqref{eq:count}. Now we add this over all points of $B$. Since a line with positive excess has at least
+$n+1$ points of $B$, we get $(n+1)X\le e|B|$, with equality for $e=1$, where no excess is larger than $1$. The numbers of
+points of $B$ on the lines through a point outside $B$ add up to $|B|$. So the excesses of these lines add up to a number that
+is congruent to $|B|$ modulo $n$, and hence to at least the remainder $s$ of $|B|$ modulo $n$. We add this over all points
+outside $B$ and get $(q+1)X-e|B|\ge s(q^2+q+1-|B|)$. Together,
+\begin{equation}\label{eq:X}
+  \frac{e|B|+s(q^2+q+1-|B|)}{q+1}\le X\le\frac{e|B|}{n+1},\qquad\text{with equality on the right if $e=1$.}
+\end{equation}
+We have to show that $|B|$ is at least $10$ for $q=5$, $n=2$, at least $12$ for $q=7$, $n=2$, at least $21$ for $q=7$, $n=3$, and
+at least $22$ for $q=8$, $n=3$. By Theorem~\ref{thm:main} we have $e>0$, because $n$ does not divide $q$. We write the other
+cases as $(q,n,e)$. For $(5,2,1)$, $(7,2,1)$, $(7,3,1)$ and $(7,3,2)$ it follows from \eqref{eq:X} that $X$ is $\frac83$,
+$\frac{10}3$, $\frac92$ and $\frac{19}2$, but $X$ is a whole number. For $(5,2,2)$, $(7,2,2)$, $(7,3,3)$ and $(8,3,1)$ the
+lower bounds $\frac{20}3$, $\frac{17}2$, $\frac{67}4$ and $14$ are larger than the upper bounds $6$, $\frac{22}3$, $15$ and $5$.
+
+There remains the case $(8,3,2)$ with $|B|=21$. Every point of $B$ is on one line with $5$ points of $B$ or on two lines with
+$4$ points of $B$, and its other lines have $3$ points of $B$. Let $k$ be the number of lines with $5$ points. No two of them
+have a common point in $B$, so $21-5k$ points of $B$ are on two lines with $4$ points. Hence there are $2(21-5k)/4$ lines with
+$4$ points and $(8\cdot5k+7(21-5k))/3=(147+5k)/3$ lines with $3$ points. So $k$ is odd and divisible by $3$, and $k=3$ because
+of $5k\le21$. Then there are three lines with $4$ points, and their points in $B$ are among the $21-15=6$ points that are on no
+line with $5$ points. But three lines with $4$ points each have at least $4+3+2=9$ points together, a contradiction.
+\end{proof}
+
+Table~\ref{tab:small} shows all cases of Conjecture~\ref{conj} for these planes, except $r=q+1$, where always
+$M_r=q(q+1)$. If there is no maximal arc, the true value is closer to the lower bound of Theorem~\ref{thm:known}(a) than to the
+upper bound, and in two of the four cases it is equal to the lower bound.
+
+\begin{table}[ht]
+\centering
+\caption{The numbers $M_r$ for $q/2+2\le r\le q$ in the planes of order $q\le8$, between the two bounds of
+Theorem~\ref{thm:known}(a). The upper bound is the conjectured value.}\label{tab:small}
+\begin{tabular}{cccccc@{\qquad}l}
+\toprule
+$q$ & $r$ & $n$ & $q(r-1)+1$ & $M_r$ & $(q+1)(r-1)$ & complement of a largest set\\
+\midrule
+$4$ & $4$ & $2$ & $13$ & $15$ & $15$ & hyperoval\\
+$5$ & $5$ & $2$ & $21$ & $21$ & $24$ & two lines without their common point\\
+$7$ & $6$ & $3$ & $36$ & $36$ & $40$ & three lines through a point, without this point\\
+$7$ & $7$ & $2$ & $43$ & $45$ & $48$ & $12$ points, see the proof of Proposition~\ref{prop:small}\\
+$8$ & $6$ & $4$ & $41$ & $45$ & $45$ & maximal arc of degree $4$\\
+$8$ & $7$ & $3$ & $49$ & $51$ & $54$ & $22$ points, see the proof of Proposition~\ref{prop:small}\\
+$8$ & $8$ & $2$ & $57$ & $63$ & $63$ & hyperoval\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Programs}
+
+Two Python programs, which need no other packages and run for about ten seconds each, accompany this paper as ancillary files.
+No proof uses them. The program \file{verify.py} builds $\PG(2,q)$ from coordinates and runs the infection round by round. It
+compares the largest sets that do not percolate with the maximal arcs, for $q=2$ and $q=3$ among all sets and for $q=4$ among
+all sets with $M_r$ or $M_r+1$ points. It finds $M_5$ for $q=5$ and $M_7$ for $q=7$ by a complete search, and it checks
+Denniston's arcs for $q=4,8,16$ and a largest set for every row of Table~\ref{tab:small}. These sets are in the file
+\file{sets.json}. The program \file{second\_check.py} shares no code with the first one. It builds the planes from perfect
+difference sets and infects one line at a time. It checks Lemma~\ref{lem:closed} for all sets if $q$ is $2$ or $3$, finds $M_3$
+and $M_4$ for $q=4$ and $M_5$ for $q=5$ by going through all candidates for $B$, repeats the arithmetic in the proof of
+Proposition~\ref{prop:small}, and checks the sets in \file{sets.json} with determinants.
+
+\section{Open questions}
+
+What is $M_r(\Pi)$ if $q/2+2\le r\le q$ and $\Pi$ has no maximal arc of degree $q+2-r$? Theorems~\ref{thm:known}
+and~\ref{thm:main} only give $q(r-1)+1\le M_r(\Pi)\le(q+1)(r-1)-1$. For $r=q$ and odd $q$ this is the question for the smallest
+sets without tangents, which has been open for a long time, and the two bounds in \eqref{eq:tangents} are far from each other.
+For planes that are not isomorphic to $\PG(2,q)$, Theorem~\ref{thm:main} turns Conjecture~\ref{conj} into the question which
+planes have maximal arcs of which degrees. This is not known in general.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BBLN}
+P. Balister, B. Bollob\'as, J. Lee, and B. Narayanan, Line percolation, \emph{Random Structures Algorithms} \textbf{52}
+(2018), 597-616. \href{https://arxiv.org/abs/1403.6851}{arXiv:1403.6851}.
+
+\bibitem{BB}
+S. Ball and A. Blokhuis, An easier proof of the maximal arcs conjecture, \emph{Proc. Amer. Math. Soc.} \textbf{126} (1998),
+3377-3380. \href{https://doi.org/10.1090/S0002-9939-98-04653-X}{doi:10.1090/S0002-9939-98-04653-X}.
+
+\bibitem{BBM}
+S. Ball, A. Blokhuis, and F. Mazzocca, Maximal arcs in Desarguesian planes of odd order do not exist, \emph{Combinatorica}
+\textbf{17} (1997), 31-41. \href{https://doi.org/10.1007/BF01196129}{doi:10.1007/BF01196129}.
+
+\bibitem{Barlotti}
+A. Barlotti, Sui $\{k;n\}$-archi di un piano lineare finito, \emph{Boll. Un. Mat. Ital.} \textbf{11} (1956), 553-556.
+
+\bibitem{BSW}
+A. Blokhuis, \'A. Seress, and H. A. Wilbrink, On sets of points in $\mathrm{PG}(2,q)$ without tangents, \emph{Mitt. Math.
+Sem. Giessen} \textbf{201} (1991), 39-44.
+
+\bibitem{DDM}
+F. De Clerck, S. De Winter, and T. Maes, A geometric approach to Mathon maximal arcs, \emph{J. Combin. Theory Ser. A}
+\textbf{118} (2011), 1196-1211. \href{https://arxiv.org/abs/1003.2080}{arXiv:1003.2080}.
+
+\bibitem{Denniston}
+R. H. F. Denniston, Some maximal arcs in finite projective planes, \emph{J. Combin. Theory} \textbf{6} (1969), 317-319.
+\href{https://doi.org/10.1016/S0021-9800(69)80095-5}{doi:10.1016/S0021-9800(69)80095-5}.
+
+\bibitem{GKMPV}
+D. Gerbner, B. Keszegh, G. M\'esz\'aros, B. Patk\'os, and M. Vizer, Line percolation in finite projective planes, \emph{SIAM
+J. Discrete Math.} \textbf{32} (2018), 864-881. \href{https://arxiv.org/abs/1608.00531}{arXiv:1608.00531}.
+
+\bibitem{HN}
+T. H\'eger and Z. L. Nagy, Avoiding secants of given size in finite projective planes, \emph{J. Combin. Des.} \textbf{33}
+(2025), 83-93. \href{https://arxiv.org/abs/2409.14213}{arXiv:2409.14213}.
+
+\bibitem{PRS}
+T. Penttila, G. F. Royle, and M. K. Simpson, Hyperovals in the known projective planes of order $16$, \emph{J. Combin. Des.}
+\textbf{4} (1996), 59-65.
+
+\bibitem{Voorde}
+G. Van de Voorde, On sets without tangents and exterior sets of a conic, \emph{Discrete Math.} \textbf{311} (2011),
+2253-2258. \href{https://arxiv.org/abs/1201.0484}{arXiv:1201.0484}.
+
+\end{thebibliography}
+
+\end{document}
