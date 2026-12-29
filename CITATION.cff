@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.10737"
 license: MIT
 abstract: >-
   In r-neighbor line percolation on a projective plane of order q, a line with at least r infected points becomes

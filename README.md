@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10737](https://hexagonmath.org/2612.10737).
 
 In a finite projective plane an infection spreads along lines: as soon as r points of a line are infected, the
 whole line is. How many points can be infected at the beginning without the whole plane falling ill? In 2016 D.
