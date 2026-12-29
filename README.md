@@ -70,7 +70,7 @@ complete search. For every row of the table it checks a harmless set with that m
     python3 second_check.py
 
 This takes about ten seconds as well. It shares no code with the first program, builds the planes in another way,
-and repeats the arithmetic of the proof for the table. Both programs run on GitHub after every change.
+and repeats the arithmetic of the proof for the table.
 
 That the statements hold for every plane rests on the proofs in the paper, which do not use the programs.
 
