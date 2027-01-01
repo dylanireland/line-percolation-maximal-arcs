@@ -85,6 +85,10 @@ That the statements hold for every plane rests on the proofs in the paper, which
 - For r = q the healthy points form a set without tangents: no line has exactly one of them. The smallest sets of
   this kind were studied by A. Blokhuis, Á. Seress and H. Wilbrink, see [4, 5]. Their bound shows that for odd q the
   conjectured value is too large by at least the square root of 2q, divided by 4.
+  In the language of codes N. Kashyap and A. Vardy proved in 2003 that in every plane of odd order q such a set has at
+  least q + 3 points, and at least q + 5 if 3 does not divide q [6]. They do not speak about percolation, but
+  together with the remark above on healthy points this already shows that the conjecture is wrong for r = q if q is
+  odd and at least 5.
 - The value of M is not known in general if there is no maximal arc.
 
 How the work was made is stated in the Acknowledgments of the paper.
@@ -100,6 +104,8 @@ How the work was made is stated in the Acknowledgments of the paper.
    *Discrete Mathematics* 311 (2011), 2253-2258.
 5. T. Héger and Z. L. Nagy, [Avoiding secants of given size in finite projective
    planes](https://arxiv.org/abs/2409.14213), *Journal of Combinatorial Designs* 33 (2025), 83-93.
+6. N. Kashyap and A. Vardy, [Stopping sets in codes from designs](https://ece.iisc.ac.in/~nkashyap/Papers/stopsets.pdf),
+   *IEEE International Symposium on Information Theory* 2003, p. 122 (the link leads to the full version).
 
 The paper has the full list of references.
 

@@ -241,13 +241,20 @@ For $r=q$ we have $n=2$. The sets in Lemma~\ref{lem:closed} are then the nonempt
 exactly one point. They are called \emph{sets without tangents} or \emph{untouchable sets}. So $M_q(\Pi)=q^2+q+1-u(\Pi)$,
 where $u(\Pi)$ is the smallest size of a nonempty set without tangents in $\Pi$. For odd $q$, Blokhuis, Seress and Wilbrink
 \cite{BSW} proved that $u(\PG(2,q))\ge q+\frac14\sqrt{2q}+2$, and for $q\ge7$ they found a set without tangents with $2q-2$
-points. We quote both results from \cite{Voorde} and from Section 3.2 of the arXiv version of \cite{HN}. Hence
+points. We quote the bound from \cite[Theorem~5]{Voorde} and the example from \cite{Voorde} and from Section 3.2 of the arXiv
+version of \cite{HN}, where the bound is stated in the slightly weaker form $u(\PG(2,q))>q+\frac14\sqrt{2q}+1$. Hence
 \begin{equation}\label{eq:tangents}
   q^2-q+3\le M_q(\PG(2,q))\le q^2-1-\tfrac14\sqrt{2q}\qquad(q\ge7\text{ odd}).
 \end{equation}
 The upper bound is also true for $q=3$ and $q=5$. The conjectured value is $q^2-1$, so it is too large by at least
 $\frac14\sqrt{2q}$. For $q=3,5,7,9,11$ we have $u(\PG(2,q))=6,10,12,15,18$ \cite{BSW,Voorde}. This gives
 $M_q(\PG(2,q))=7,21,45,76,115$, while $q^2-1=8,24,48,80,120$.
+
+In the dual plane, sets without tangents are the \emph{stopping sets} of Kashyap and Vardy \cite{KV}: sets of lines such that no
+point is on exactly one of them. In 2003 they proved the case $n=2$ of \eqref{eq:count} and of its case of equality, and for every
+plane $\Pi$ of odd order $q$ that $u(\Pi)\ge q+3$, and $u(\Pi)\ge q+5$ if $3$ does not divide $q$. By Lemma~\ref{lem:closed} the
+first bound already shows that Conjecture~\ref{conj} is false for $r=q$ if $q\ge5$ is odd, and the second one gives
+$M_q(\Pi)\le q^2-4$. They also found $u(\PG(2,5))=10$ and $u(\PG(2,7))=12$. They do not consider percolation.
 
 \subsection{Planes of small order}
 
@@ -382,6 +389,11 @@ J. Discrete Math.} \textbf{32} (2018), 864-881. \href{https://arxiv.org/abs/1608
 \bibitem{HN}
 T. H\'eger and Z. L. Nagy, Avoiding secants of given size in finite projective planes, \emph{J. Combin. Des.} \textbf{33}
 (2025), 83-93. \href{https://arxiv.org/abs/2409.14213}{arXiv:2409.14213}.
+
+\bibitem{KV}
+N. Kashyap and A. Vardy, Stopping sets in codes from designs, in: \emph{Proc. IEEE Int. Symp. Inform. Theory (ISIT 2003)}, 2003,
+p.~122. \href{https://doi.org/10.1109/ISIT.2003.1228136}{doi:10.1109/ISIT.2003.1228136}. Full version:
+\url{https://ece.iisc.ac.in/~nkashyap/Papers/stopsets.pdf}.
 
 \bibitem{PRS}
 T. Penttila, G. F. Royle, and M. K. Simpson, Hyperovals in the known projective planes of order $16$, \emph{J. Combin. Des.}
